@@ -31,6 +31,15 @@ export class Display implements OnInit {
     this.clearPreview();
   }
 
+  invert() {
+    this.flipdots.update(currentValue => {
+      return currentValue.map(row => row.map(pixel => {
+        return pixel === 1 ? 0 : 1;
+      }))
+    });
+    this.clearPreview();
+  }
+
   clearPreview() {
     this.previewDots.set(
       new Array(this.rows())

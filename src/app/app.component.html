@@ -19,6 +19,15 @@
     </button>
     <button
       (click)="
+        display.invert();
+        display.animations.set(false);
+        add = undefined;
+      "
+    >
+      invert
+    </button>
+    <button
+      (click)="
         display.clear();
         display.animations.set(false);
         add = undefined;
